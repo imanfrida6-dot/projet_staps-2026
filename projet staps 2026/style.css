@@ -1,0 +1,106 @@
+/* style.css - Version Modifiée */
+
+:root {
+    --couleur-principale: #004d40; /* Vert foncé/teal */
+    --couleur-secondaire: #ff6f00; /* Orange vif */
+    --couleur-fond: #f4f4f4;
+    --couleur-texte: #333;
+    --couleur-texte-clair: #f9f9f9;
+}
+
+/* 1. Image en Arrière-Plan (Ajout) */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    
+    /* Assurez-vous d'avoir une image nommée 'background.jpg' dans votre dossier 'images/' */
+    background-image: url('images/background.jpg'); 
+    background-size: cover; /* Couvre toute la zone */
+    background-attachment: fixed; /* L'image ne défile pas */
+    background-color: #f4f4f4; /* Couleur de secours si l'image ne charge pas */
+    
+    color: var(--couleur-texte);
+}
+
+/* Pour que le texte soit lisible sur le fond, nous ajoutons une légère opacité au conteneur principal */
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+    padding: 20px 40px; /* Augmentation du padding pour l'esthétique */
+    background-color: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent */
+    border-radius: 8px; /* Coins arrondis */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+header {
+    background: var(--couleur-principale);
+    color: white;
+    padding: 1em 0;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    background: var(--couleur-secondaire);
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #e65100;
+}
+
+/* 2. Style pour la Galerie d'Images (Ajout) */
+.gallery-container {
+    display: flex; /* Permet d'aligner les images côte à côte */
+    flex-wrap: wrap; /* Permet le retour à la ligne si l'écran est trop petit */
+    gap: 15px; /* Espace entre les images */
+    justify-content: center; /* Centrage des images */
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.gallery-container img {
+    width: 100%; /* L'image prend toute la largeur de son conteneur */
+    max-width: 300px; /* Limite la taille maximale de chaque image */
+    height: auto;
+    border: 3px solid var(--couleur-principale);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.05); /* Effet d'agrandissement au survol */
+}
+
+footer {
+    background: var(--couleur-principale);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+}
